@@ -1,0 +1,31 @@
+    </tbody></table></div>
+  </main>
+  <footer>Built from a saved snapshot. Always confirm details on the source page before applying.</footer>
+  <script>
+    const rows = [...document.querySelectorAll('#list tr')];
+    const list = document.querySelector('#list');
+    const search = document.querySelector('#search');
+    const format = document.querySelector('#format');
+    const sort = document.querySelector('#sort');
+    for (const cell of document.querySelectorAll('.checked')) {
+      cell.textContent = new Date(Number(cell.dataset.time) * 1000).toLocaleString();
+    }
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const matches = rows.filter(row =>
+        (format.value === 'all' || row.dataset.format === format.value) &&
+        row.textContent.toLowerCase().includes(query)
+      );
+      matches.sort((a, b) => {
+        if (sort.value === 'duration') return Number(a.dataset.duration) - Number(b.dataset.duration);
+        if (sort.value === 'title') return a.dataset.title.localeCompare(b.dataset.title);
+        return Number(b.dataset.reward) - Number(a.dataset.reward);
+      });
+      list.replaceChildren(...matches);
+      document.querySelector('#count').textContent = `${matches.length} of ${rows.length} opportunities shown`;
+    }
+    for (const control of [search, format, sort]) control.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>

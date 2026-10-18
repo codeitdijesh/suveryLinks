@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research opportunities — prototype</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #173047; background: #f3f6f8; }
+    body { margin: 0; }
+    header { background: #123b51; color: white; padding: 2.5rem max(1rem, calc((100vw - 1120px)/2)); }
+    h1 { margin: 0 0 .4rem; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+    header p { margin: 0; color: #d8e7ed; }
+    main { max-width: 1120px; margin: 2rem auto; padding: 0 1rem; }
+    .notice { background: #fff2d7; border-left: 4px solid #d99b20; padding: .8rem 1rem; margin-bottom: 1rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; background: white; padding: 1rem; border-radius: .7rem; box-shadow: 0 2px 12px #17304712; }
+    label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; }
+    input, select { font: inherit; padding: .55rem .7rem; border: 1px solid #b6c7d0; border-radius: .4rem; min-width: 180px; }
+    #count { margin: 1rem 0; color: #4a6070; }
+    .table-wrap { overflow-x: auto; background: white; border-radius: .7rem; box-shadow: 0 2px 12px #17304712; }
+    table { border-collapse: collapse; width: 100%; min-width: 770px; }
+    th { text-align: left; color: #486272; background: #e9f1f4; font-size: .85rem; }
+    th, td { padding: .9rem; border-bottom: 1px solid #e6ecef; vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 0; }
+    a { color: #076a87; font-weight: 650; }
+    small { display: block; color: #687b86; margin-top: .25rem; }
+    footer { max-width: 1120px; margin: 1.5rem auto 3rem; padding: 0 1rem; color: #687b86; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header><h1>Paid research opportunities</h1><p>A small local dashboard for comparing studies at a glance.</p></header>
+  <main>
+    <div class="notice">Prototype data is synthetic. These links are placeholders and are not real opportunities.</div>
+    <div class="controls">
+      <label>Search title or eligibility <input id="search" type="search" placeholder="Try student or transit"></label>
+      <label>Format <select id="format"><option value="all">All formats</option><option>Remote</option><option>In person</option><option>Hybrid</option></select></label>
+      <label>Sort by <select id="sort"><option value="reward">Highest reward</option><option value="duration">Shortest time</option><option value="title">Title A–Z</option></select></label>
+    </div>
+    <p id="count" aria-live="polite"></p>
+    <div class="table-wrap"><table><thead><tr><th>Study / source</th><th>Reward</th><th>Time</th><th>Format</th><th>Who can join</th><th>Last checked</th></tr></thead><tbody id="list">

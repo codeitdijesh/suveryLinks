@@ -1,0 +1,5 @@
+source	source_id	title	reward_usd	duration_min	format	eligibility	url
+sample_board	S101	Interview about grocery shopping	50	45	Remote	Adults in the United States	https://example.org/studies/S101
+sample_board	S102	Student study habits survey	20	20	Remote	College students age 18 or older	https://example.org/studies/S102
+sample_board	S103	Community transit interview	75	60	In person	Residents who use public transit	https://example.org/studies/S103
+sample_board	S104	Mobile app feedback session	40	30	Remote	Android phone owners	https://example.org/studies/S104

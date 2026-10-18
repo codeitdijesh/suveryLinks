@@ -28,5 +28,4 @@ cargo run --offline -- build
 
 `cargo test --offline` runs the small tests. The current format is intentionally simple TSV, so field values cannot contain tabs or line breaks. The future version will use SQLite and source-specific parsers.
 
-The requirements, analysis, design, and honest progress record are in [docs/progress_30_percent.md](docs/progress_30_percent.md). A Word version is also provided.
-
+The requirements, analysis, design, and progress record are in [docs/progress_30_percent.md](docs/progress_30_percent.md). A [Word version](docs/Progress_30_Percent.docx) is also provided.

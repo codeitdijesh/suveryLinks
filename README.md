@@ -1,31 +1,17 @@
-# Paid Research Opportunity Dashboard — early prototype
+# Research Opportunity Dashboard
 
-This is the first working slice of the project described in `DijeshProposalRust.docx`. It imports a **synthetic sample** of research listings, keeps a local record, and builds a dashboard that opens in a browser. It does not yet collect live websites.
+A local Rust dashboard that stores research listings in SQLite and builds a searchable HTML page. The live source is the public ClinicalTrials.gov API. Its registry does not have a consistent structured compensation or duration field, so those values show as **Not listed** instead of being guessed. The API query looks for recruiting records mentioning compensation; always check the source page for current details.
 
 ## Run
 
 You need Rust and Cargo. From this folder:
 
 ```powershell
-cargo run --offline -- demo
+cargo run -- refresh
 ```
 
-Open `output/dashboard.html` in a browser. Search, filter by format, or change the sort order. The saved records are in `output/opportunities.tsv`.
+This requests up to 100 recruiting records from ClinicalTrials.gov, saves them in `output/research.sqlite3`, records the source check, and builds `output/dashboard.html`. Open the HTML file in a browser. Run `cargo run -- build` to rebuild from saved data without fetching.
 
-To import another tab-separated snapshot with the same columns:
+For the original fictional sample, run `cargo run -- demo`. To add a TSV snapshot, run `cargo run -- import path\to\snapshot.tsv` using the header and columns in `fixtures/sample_board.tsv`. Existing prototype data in `output/opportunities.tsv` is imported into SQLite automatically when the database is first created.
 
-```powershell
-cargo run --offline -- import path\to\snapshot.tsv
-```
-
-Run the same import again to see unchanged listings. Edit a reward or title in a copy of the snapshot and import that copy to see an update. The importer rejects missing fields, duplicate source IDs within a snapshot, invalid numeric values, and non-HTTP links. The whole snapshot is checked before saved data is changed.
-
-To rebuild the page from saved data:
-
-```powershell
-cargo run --offline -- build
-```
-
-`cargo test --offline` runs the small tests. The current format is intentionally simple TSV, so field values cannot contain tabs or line breaks. The future version will use SQLite and source-specific parsers.
-
-The requirements, analysis, design, and progress record are in [docs/progress_30_percent.md](docs/progress_30_percent.md). A [Word version](docs/Progress_30_Percent.docx) is also provided.
+The database has `opportunities` and `source_runs` tables. If a refresh fails, the error is recorded and the saved listings remain available. ClinicalTrials.gov data is public and available at no charge; the source requires attribution and current data. The dashboard identifies ClinicalTrials.gov and shows when each listing was checked. See the [ClinicalTrials.gov data terms](https://clinicaltrials.gov/terms-conditions) and [API documentation](https://clinicaltrials.gov/data-api/api).

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research opportunities — prototype</title>
+  <title>Research opportunities dashboard</title>
   <style>
     :root { color-scheme: light; font-family: system-ui, sans-serif; color: #173047; background: #f3f6f8; }
     body { margin: 0; }
@@ -27,12 +27,12 @@
   </style>
 </head>
 <body>
-  <header><h1>Paid research opportunities</h1><p>A small local dashboard for comparing studies at a glance.</p></header>
+  <header><h1>Research study opportunities</h1><p>A small local dashboard for comparing studies at a glance.</p></header>
   <main>
-    <div class="notice">Prototype data is synthetic. These links are placeholders and are not real opportunities.</div>
+    <div class="notice">Listings are labeled with their source. ClinicalTrials.gov records are public; compensation, duration, and participation format may not be listed. Confirm current details and eligibility on the original study page. Demo sample listings are fictional.</div>
     <div class="controls">
-      <label>Search title or eligibility <input id="search" type="search" placeholder="Try student or transit"></label>
-      <label>Format <select id="format"><option value="all">All formats</option><option>Remote</option><option>In person</option><option>Hybrid</option></select></label>
+      <label>Search title or eligibility <input id="search" type="search" placeholder="Search studies"></label>
+      <label>Format <select id="format"><option value="all">All formats</option><option>See source</option><option>Remote</option><option>In person</option><option>Hybrid</option></select></label>
       <label>Sort by <select id="sort"><option value="reward">Highest reward</option><option value="duration">Shortest time</option><option value="title">Title A–Z</option></select></label>
     </div>
     <p id="count" aria-live="polite"></p>

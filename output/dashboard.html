@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Opportunity Dashboard</title>
+  <style>
+    :root { color-scheme: light; color: black; background: white; font: 100%/1.45 system-ui, sans-serif; }
+    body { max-width: 80rem; margin: 1.5rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.75rem; margin: 0; }
+    summary, button { cursor: pointer; }
+    .source-status { margin-bottom: 1rem; }
+    .source-list { padding-left: 1.5rem; overflow-wrap: anywhere; }
+    .source-list p { margin: .25rem 0; }
+    .source-list li + li { margin-top: .75rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+    label { display: grid; gap: .25rem; min-width: 0; max-width: 100%; }
+    input, select, button { box-sizing: border-box; font: inherit; color: black; background: white; border: 1px solid black; border-radius: 0; padding: .35rem .45rem; }
+    input, select { width: 100%; }
+    input[type="number"] { width: 10rem; max-width: 100%; }
+    :focus-visible { outline: 2px solid black; outline-offset: 2px; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 54rem; table-layout: fixed; }
+    .study { width: 26%; }
+    .eligibility { width: 26%; }
+    .status { width: 12%; }
+    th { text-align: left; border-top: 1px solid black; }
+    th, td { padding: .5rem; border-bottom: 1px solid black; vertical-align: top; overflow-wrap: anywhere; }
+    a, a:visited { color: black; text-decoration: underline; }
+    small { display: block; margin-top: .25rem; }
+    .eligibility-text { white-space: pre-wrap; }
+    td details { margin-top: .25rem; }
+    td details ul { padding-left: 1.25rem; }
+    footer { margin-top: 1.5rem; font-size: .875rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Research Opportunity Dashboard</h1>
+  </header>
+  <main>
+    <details class="source-status"><summary>Source status (2 checked)</summary><ul class="source-list"><li><strong>NIH NIEHS</strong><br>Refresh completed<p>Last attempt <time data-epoch="1796169143">1796169143</time></p><p>Last successful check <time data-epoch="1796169143">1796169143</time></p><p>Listings found 10</p><p>0 new, 0 changed, 10 unchanged, 0 marked inactive. Open listings marked as compensated by NIEHS.</p></li><li><strong>NIH NIAAA</strong><br>Refresh completed<p>Last attempt <time data-epoch="1796169143">1796169143</time></p><p>Last successful check <time data-epoch="1796169143">1796169143</time></p><p>Listings found 6</p><p>0 new, 0 changed, 6 unchanged, 0 marked inactive. Studies with published compensation on the NIH/NIAAA recruitment page.</p></li></ul></details>
+    <form class="controls" id="filters" aria-label="Filter and sort opportunities">
+      <label>Search <input id="search" type="search" placeholder="Title, eligibility, or source"></label>
+      <label>Source <select id="source"><option value="">All sources</option></select></label>
+      <label>Format <select id="format"><option value="">All formats</option></select></label>
+      <label>Listing status <select id="status"><option value="active">Active</option><option value="New">New</option><option value="Changed">Changed</option><option value="inactive">Inactive</option><option value="all">All statuses</option></select></label>
+      <label>Minimum reward ($) <input id="reward" type="number" min="0" step="1" inputmode="numeric" placeholder="Any"></label>
+      <label>Maximum time (min) <input id="duration" type="number" min="1" step="1" inputmode="numeric" placeholder="Any"></label>
+      <label>Sort by <select id="sort"><option value="reward">Highest reward</option><option value="duration">Shortest time</option><option value="title">Title A&ndash;Z</option><option value="newest">Newest listings</option><option value="changed">Most recently changed</option></select></label>
+      <button type="reset">Reset filters</button>
+    </form>
+    <p id="count" aria-live="polite"></p>
+    <noscript><p>Enable JavaScript to use filters, switch duplicate source listings, and display dates in your local time zone.</p></noscript>
+    <div class="table-wrap" role="region" aria-label="Study opportunities" tabindex="0">
+      <p id="empty" hidden></p>
+      <table id="opportunities">
+        <colgroup><col class="study"><col><col><col><col class="eligibility"><col class="status"><col></colgroup>
+        <thead><tr><th scope="col">Study and source</th><th scope="col">Reward</th><th scope="col">Time</th><th scope="col">Format</th><th scope="col">Eligibility</th><th scope="col">Status</th><th scope="col">Last checked</th></tr></thead>
+        <tbody id="list">
+<tr data-group="0" data-title="Alirocumab in Non-treatment Seeking Heavy Drinkers" data-source="NIH NIAAA" data-source-label="NIH NIAAA" data-source-id="alirocumab-in-non-treatment-seeking-heavy-drinkers" data-registry="NCT04781322" data-reward="2640" data-duration="" data-format="In person" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167732"><td><a href="https://www.niaaa.nih.gov/join-study#alirocumab-in-non-treatment-seeking-heavy-drinkers" target="_blank" rel="noopener noreferrer">Alirocumab in Non-treatment Seeking Heavy Drinkers</a><small>NIH NIAAA</small></td><td>There is no cost to participate and compensation up to $2640 may be provided.</td><td>Research participation includes 7 outpatient visits over 8 weeks. Most study visits last approximately 2 hours. The first and last study visits last about 4-5 hours</td><td>In person</td><td><details><summary>View eligibility</summary><p class="eligibility-text">The study is enrolling 21-65-year-old male and female heavy drinkers (more than 20 drinks/week). You may not be eligible if you are pregnant or breastfeeding, are currently seeking treatment for alcohol-related problems, or if you have certain serious medical conditions</p></details></td><td>Unchanged<small>Updated <time data-epoch="1796167732">1796167732</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="1" data-title="Brain Response to Alcohol Treatment Medicine" data-source="NIH NIAAA" data-source-label="NIH NIAAA" data-source-id="brain-response-to-alcohol-treatment-medicine" data-registry="NCT06269627" data-reward="" data-duration="" data-format="In person" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167732"><td><a href="https://www.niaaa.nih.gov/join-study#brain-response-to-alcohol-treatment-medicine" target="_blank" rel="noopener noreferrer">Brain Response to Alcohol Treatment Medicine</a><small>NIH NIAAA</small></td><td>Compensation listed. Amount unspecified.</td><td>The study requires admission to the NIH Clinical Center Inpatient Alcohol Treatment Clinic for approximately 1 month</td><td>In person</td><td><span class="eligibility-text">Who can participate: Adults ages 21-65 who are seeking treatment for alcohol use disorder. You may not be eligible if you are pregnant or have history of non-substance related psychotic disorders</span></td><td>Unchanged<small>Updated <time data-epoch="1796167732">1796167732</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="2" data-title="NIAAA Natural History Protocol" data-source="NIH NIAAA" data-source-label="NIH NIAAA" data-source-id="niaaa-natural-history-protocol" data-registry="NCT02231840" data-reward="" data-duration="" data-format="In person" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://www.niaaa.nih.gov/join-study#niaaa-natural-history-protocol" target="_blank" rel="noopener noreferrer">NIAAA Natural History Protocol</a><small>NIH NIAAA</small></td><td>Compensation listed. Amount unspecified.</td><td>Not listed</td><td>In person</td><td><span class="eligibility-text">Are 18 and older and not pregnant. Consider yourself to be healthy. Drink a little, a lot, socially, or binge drink OR you do not drink at all</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="3" data-title="Nicotinic Receptor Genetic Variation and Alcohol Reward" data-source="NIH NIAAA" data-source-label="NIH NIAAA" data-source-id="nicotinic-receptor-genetic-variation-and-alcohol-reward" data-registry="NCT03294460" data-reward="600" data-duration="" data-format="In person" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://www.niaaa.nih.gov/join-study#nicotinic-receptor-genetic-variation-and-alcohol-reward" target="_blank" rel="noopener noreferrer">Nicotinic Receptor Genetic Variation and Alcohol Reward</a><small>NIH NIAAA</small></td><td>There is no cost to participate and compensation up to $600 may be provided.</td><td>The testing sessions may take up to 9 hours</td><td>In person</td><td><details><summary>View eligibility</summary><p class="eligibility-text">The study is enrolling 21-60 years old male and female light drinkers. You may be eligible if you have no current psychiatric disorders and are free of certain medical conditions. You may not be eligible if you are pregnant or breastfeeding, have current drug abuse, are currently seeking treatment for alcohol-related problems, or take any medications that would interfere with the study or make it unsafe for you</p></details></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="4" data-title="Role of Metal Ion Transporter ZIP8 in Alcohol Related Behaviors" data-source="NIH NIAAA" data-source-label="NIH NIAAA" data-source-id="role-ion-transporter" data-registry="NCT06819189" data-reward="660" data-duration="" data-format="In person" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://www.niaaa.nih.gov/join-study#role-ion-transporter" target="_blank" rel="noopener noreferrer">Role of Metal Ion Transporter ZIP8 in Alcohol Related Behaviors</a><small>NIH NIAAA</small></td><td>There is no cost to participate and compensation up to $660 may be provided.</td><td>The testing sessions may take up to 4-10 hours</td><td>In person</td><td><details><summary>View eligibility</summary><p class="eligibility-text">The study is enrolling 21-60 years old male and female light drinkers. You may be eligible if you have no current psychiatric disorders and are free of certain medical conditions. You may not be eligible if you are pregnant or breastfeeding, have current drug abuse, are currently seeking treatment for alcohol-related problems, or take any medications that would interfere with the study or make it unsafe for you</p></details></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="5" data-title="Tirzepatide in Individuals with Alcohol Use Disorder and Metabolic Alcohol-associated Liver Disease" data-source="NIH NIAAA" data-source-label="NIH NIAAA" data-source-id="tirzepine-in-individuals-with-alcohol-use-disorder-and-metabolic-alcohol-associated-liver-disease" data-registry="NCT07046819" data-reward="5110" data-duration="" data-format="In person" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167732"><td><a href="https://www.niaaa.nih.gov/join-study#tirzepine-in-individuals-with-alcohol-use-disorder-and-metabolic-alcohol-associated-liver-disease" target="_blank" rel="noopener noreferrer">Tirzepatide in Individuals with Alcohol Use Disorder and Metabolic Alcohol-associated Liver Disease</a><small>NIH NIAAA</small></td><td>Participation is free, and you may be compensated up to $5,110.</td><td>Participants will visit the clinic once a week for 12 weeks. Most visits take about 1–2 hours. A few visits last about 4–5 hours</td><td>In person</td><td><details><summary>View eligibility</summary><p class="eligibility-text">To join, you must be at least 21 years old and currently drink more than 20 alcoholic drinks per week. You cannot take part if you are pregnant or breastfeeding, are already in treatment for alcohol use, or have certain serious health conditions</p></details></td><td>Unchanged<small>Updated <time data-epoch="1796167732">1796167732</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="6" data-title="Adult and Juvenile Myositis" data-source="NIH NIEHS" data-source-label="NIH NIEHS" data-source-id="/studies/myopathies" data-registry="" data-reward="" data-duration="" data-format="See source" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://joinastudy.niehs.nih.gov/studies/myopathies" target="_blank" rel="noopener noreferrer">Adult and Juvenile Myositis</a><small>NIH NIEHS</small></td><td>Compensation provided. Amount unspecified.</td><td>Not listed</td><td>See source</td><td><span class="eligibility-text">Age All · Sex Both · Multiple Locations</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="7" data-title="Community Resiliency, Environmental Action, and Collaborations for Health (REACH) Study" data-source="NIH NIEHS" data-source-label="NIH NIEHS" data-source-id="/studies/reach" data-registry="" data-reward="" data-duration="" data-format="See source" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://joinastudy.niehs.nih.gov/studies/reach" target="_blank" rel="noopener noreferrer">Community Resiliency, Environmental Action, and Collaborations for Health (REACH) Study</a><small>NIH NIEHS</small></td><td>Compensation provided. Amount unspecified.</td><td>Not listed</td><td>See source</td><td><span class="eligibility-text">Age 18+ · Sex Female · Durham, NC</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="8" data-title="Demystifying a Girl’s First Period" data-source="NIH NIEHS" data-source-label="NIH NIEHS" data-source-id="/studies/first-period" data-registry="" data-reward="" data-duration="" data-format="See source" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://joinastudy.niehs.nih.gov/studies/first-period" target="_blank" rel="noopener noreferrer">Demystifying a Girl’s First Period</a><small>NIH NIEHS</small></td><td>Compensation provided. Amount unspecified.</td><td>Not listed</td><td>See source</td><td><span class="eligibility-text">Age 8 - 14 · Sex Female · Durham, NC</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="9" data-title="Environmental Impact on Children’s Hormones and Reproductive Health" data-source="NIH NIEHS" data-source-label="NIH NIEHS" data-source-id="/studies/children-reproductive-health" data-registry="" data-reward="" data-duration="" data-format="See source" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://joinastudy.niehs.nih.gov/studies/children-reproductive-health" target="_blank" rel="noopener noreferrer">Environmental Impact on Children’s Hormones and Reproductive Health</a><small>NIH NIEHS</small></td><td>Compensation provided. Amount unspecified.</td><td>Not listed</td><td>See source</td><td><span class="eligibility-text">Age 8-17 · Sex Both · Durham, NC</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="10" data-title="FAST for DM – Fatty Acid Supplementation Trial (FAST) for Dermatomyositis (DM)" data-source="NIH NIEHS" data-source-label="NIH NIEHS" data-source-id="/studies/fast-dermatomyositis" data-registry="" data-reward="" data-duration="" data-format="See source" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://joinastudy.niehs.nih.gov/studies/fast-dermatomyositis" target="_blank" rel="noopener noreferrer">FAST for DM – Fatty Acid Supplementation Trial (FAST) for Dermatomyositis (DM)</a><small>NIH NIEHS</small></td><td>Compensation provided. Amount unspecified.</td><td>Not listed</td><td>See source</td><td><span class="eligibility-text">Age 18-62 · Sex Both · Multiple Locations</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="11" data-title="Investigational Trial: Interstitial Lung Disease" data-source="NIH NIEHS" data-source-label="NIH NIEHS" data-source-id="/studies/investigational-trial-interstitial-lung-disease" data-registry="" data-reward="" data-duration="" data-format="See source" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://joinastudy.niehs.nih.gov/studies/investigational-trial-interstitial-lung-disease" target="_blank" rel="noopener noreferrer">Investigational Trial: Interstitial Lung Disease</a><small>NIH NIEHS</small></td><td>Compensation provided. Amount unspecified.</td><td>Not listed</td><td>See source</td><td><span class="eligibility-text">Age 18+ · Sex Both · Durham, NC</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="12" data-title="MYORISK Study" data-source="NIH NIEHS" data-source-label="NIH NIEHS" data-source-id="/studies/myorisk" data-registry="" data-reward="" data-duration="" data-format="See source" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://joinastudy.niehs.nih.gov/studies/myorisk" target="_blank" rel="noopener noreferrer">MYORISK Study</a><small>NIH NIEHS</small></td><td>Compensation provided. Amount unspecified.</td><td>Not listed</td><td>See source</td><td><span class="eligibility-text">Age All · Sex Both · Multiple Locations</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="13" data-title="Personalized Environment and Genes Study (PEGS)" data-source="NIH NIEHS" data-source-label="NIH NIEHS" data-source-id="/studies/pegs" data-registry="" data-reward="" data-duration="" data-format="See source" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://joinastudy.niehs.nih.gov/studies/pegs" target="_blank" rel="noopener noreferrer">Personalized Environment and Genes Study (PEGS)</a><small>NIH NIEHS</small></td><td>Compensation provided. Amount unspecified.</td><td>Not listed</td><td>See source</td><td><span class="eligibility-text">Age 18+ · Sex Both · Durham, NC</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="14" data-title="Teenage Menstrual Health Study" data-source="NIH NIEHS" data-source-label="NIH NIEHS" data-source-id="/studies/teenage-health" data-registry="" data-reward="" data-duration="" data-format="See source" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://joinastudy.niehs.nih.gov/studies/teenage-health" target="_blank" rel="noopener noreferrer">Teenage Menstrual Health Study</a><small>NIH NIEHS</small></td><td>Compensation provided. Amount unspecified.</td><td>Not listed</td><td>See source</td><td><span class="eligibility-text">Age Ages 11-17 · Sex Female · Durham, NC</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="15" data-title="Women&#39;s Reproductive Health Study" data-source="NIH NIEHS" data-source-label="NIH NIEHS" data-source-id="/studies/womens-reproductive" data-registry="" data-reward="" data-duration="" data-format="See source" data-active="true" data-change="Unchanged" data-first="1796167599" data-changed="1796167599"><td><a href="https://joinastudy.niehs.nih.gov/studies/womens-reproductive" target="_blank" rel="noopener noreferrer">Women&#39;s Reproductive Health Study</a><small>NIH NIEHS</small></td><td>Compensation provided. Amount unspecified.</td><td>Not listed</td><td>See source</td><td><span class="eligibility-text">Age 18 - 34 · Sex Female · Durham, NC</span></td><td>Unchanged<small>Updated <time data-epoch="1796167599">1796167599</time></small></td><td><time data-epoch="1796169143">1796169143</time><small>First seen <time data-epoch="1796167599">1796167599</time></small></td></tr>
+<tr data-group="16" data-title="Community transit interview" data-source="sample_board" data-source-label="Demo sample (fictional)" data-source-id="S103" data-registry="" data-reward="75" data-duration="60" data-format="In person" data-active="true" data-change="Previously saved" data-first="1792362076" data-changed=""><td><a href="https://example.org/studies/S103" target="_blank" rel="noopener noreferrer">Community transit interview</a><small>Demo sample (fictional)</small></td><td>$75</td><td>60 min</td><td>In person</td><td><span class="eligibility-text">Residents who use public transit</span></td><td>Previously saved</td><td><time data-epoch="1792362076">1792362076</time><small>First seen <time data-epoch="1792362076">1792362076</time></small></td></tr>
+<tr data-group="17" data-title="Interview about grocery shopping" data-source="sample_board" data-source-label="Demo sample (fictional)" data-source-id="S101" data-registry="" data-reward="50" data-duration="45" data-format="Remote" data-active="true" data-change="Previously saved" data-first="1792362076" data-changed=""><td><a href="https://example.org/studies/S101" target="_blank" rel="noopener noreferrer">Interview about grocery shopping</a><small>Demo sample (fictional)</small></td><td>$50</td><td>45 min</td><td>Remote</td><td><span class="eligibility-text">Adults in the United States</span></td><td>Previously saved</td><td><time data-epoch="1792362076">1792362076</time><small>First seen <time data-epoch="1792362076">1792362076</time></small></td></tr>
+<tr data-group="18" data-title="Mobile app feedback session" data-source="sample_board" data-source-label="Demo sample (fictional)" data-source-id="S104" data-registry="" data-reward="40" data-duration="30" data-format="Remote" data-active="true" data-change="Previously saved" data-first="1792362076" data-changed=""><td><a href="https://example.org/studies/S104" target="_blank" rel="noopener noreferrer">Mobile app feedback session</a><small>Demo sample (fictional)</small></td><td>$40</td><td>30 min</td><td>Remote</td><td><span class="eligibility-text">Android phone owners</span></td><td>Previously saved</td><td><time data-epoch="1792362076">1792362076</time><small>First seen <time data-epoch="1792362076">1792362076</time></small></td></tr>
+<tr data-group="19" data-title="Student study habits survey" data-source="sample_board" data-source-label="Demo sample (fictional)" data-source-id="S102" data-registry="" data-reward="20" data-duration="20" data-format="Remote" data-active="true" data-change="Previously saved" data-first="1792362076" data-changed=""><td><a href="https://example.org/studies/S102" target="_blank" rel="noopener noreferrer">Student study habits survey</a><small>Demo sample (fictional)</small></td><td>$20</td><td>20 min</td><td>Remote</td><td><span class="eligibility-text">College students age 18 or older</span></td><td>Previously saved</td><td><time data-epoch="1792362076">1792362076</time><small>First seen <time data-epoch="1792362076">1792362076</time></small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer>Run <code>cargo run -- refresh</code> to check sources or <code>cargo run -- build</code> to rebuild from local SQLite data.</footer>
+  <script>
+    const list = document.querySelector('#list');
+    const rows = [...list.rows];
+    const filters = document.querySelector('#filters');
+    const search = document.querySelector('#search');
+    const source = document.querySelector('#source');
+    const format = document.querySelector('#format');
+    const listingStatus = document.querySelector('#status');
+    const reward = document.querySelector('#reward');
+    const duration = document.querySelector('#duration');
+    const sort = document.querySelector('#sort');
+    const table = document.querySelector('#opportunities');
+    const empty = document.querySelector('#empty');
+    const count = document.querySelector('#count');
+    const sortKeys = { reward: ['reward', true], duration: ['duration', false],
+                       newest: ['first', true], changed: ['changed', true] };
+
+    function formatTimes() {
+      const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+      for (const time of document.querySelectorAll('time[data-epoch]')) {
+        const date = new Date(Number(time.dataset.epoch) * 1000);
+        if (!Number.isNaN(date.getTime())) {
+          time.dateTime = date.toISOString();
+          time.textContent = dateFormat.format(date);
+        }
+      }
+    }
+
+    const labels = new Map(rows.map(row => [row.dataset.source, row.dataset.sourceLabel]));
+    for (const [value, label] of [...labels].sort((a, b) => a[1].localeCompare(b[1]))) {
+      source.add(new Option(label, value));
+    }
+    for (const value of [...new Set(rows.map(row => row.dataset.format))].sort()) {
+      format.add(new Option(value));
+    }
+
+    const groups = new Map();
+    const activeGroups = new Set();
+    for (const row of rows) {
+      row.searchText = [row.dataset.title, row.dataset.source, row.dataset.sourceLabel,
+                        row.querySelector('.eligibility-text').textContent,
+                        row.dataset.registry, row.dataset.sourceId]
+        .join(' ').toLowerCase();
+      const group = row.dataset.group;
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group).push(row);
+      if (row.dataset.active === 'true') activeGroups.add(group);
+    }
+
+    function matchesStatus(row) {
+      const active = row.dataset.active === 'true';
+      if (listingStatus.value === 'all') return true;
+      if (listingStatus.value === 'inactive') return !active;
+      if (listingStatus.value === 'active') return active;
+      return active && row.dataset.change === listingStatus.value;
+    }
+
+    function compareNumber(a, b, key, descending) {
+      const first = a.dataset[key];
+      const second = b.dataset[key];
+      if (first === second) return 0;
+      if (first === '') return 1;
+      if (second === '') return -1;
+      return descending ? Number(second) - Number(first) : Number(first) - Number(second);
+    }
+
+    function rankRows(a, b) {
+      const key = sortKeys[sort.value];
+      return (key ? compareNumber(a, b, ...key) : 0) || a.dataset.title.localeCompare(b.dataset.title);
+    }
+
+    function render() {
+      const terms = search.value.trim().toLowerCase().split(/\s+/u).filter(Boolean);
+      const minimumReward = reward.valueAsNumber;
+      const maximumDuration = duration.valueAsNumber;
+      const shown = [];
+      for (const entries of groups.values()) {
+        // Groups are ordered by availability and the completeness of each listing.
+        const representative = entries.find(row =>
+          matchesStatus(row) &&
+          (source.value === '' || row.dataset.source === source.value) &&
+          (format.value === '' || row.dataset.format === format.value) &&
+          (Number.isNaN(minimumReward) || (row.dataset.reward !== '' && Number(row.dataset.reward) >= minimumReward)) &&
+          (Number.isNaN(maximumDuration) || (row.dataset.duration !== '' && Number(row.dataset.duration) <= maximumDuration)) &&
+          terms.every(term => row.searchText.includes(term))
+        );
+        if (representative) {
+          representative.hidden = false;
+          shown.push(representative);
+        }
+      }
+      list.replaceChildren(...shown.sort(rankRows));
+      const allActive = listingStatus.value === 'active';
+      const total = allActive ? activeGroups.size : groups.size;
+      count.textContent = shown.length + ' of ' + total + (allActive ? ' active' : '') + ' opportunities shown';
+      empty.textContent = groups.size ? 'No opportunities match these filters.' : 'No opportunities saved. Refresh a source or run the demo.';
+      empty.hidden = shown.length !== 0;
+      table.hidden = shown.length === 0;
+    }
+
+    filters.addEventListener('submit', event => event.preventDefault());
+    filters.addEventListener('input', render);
+    filters.addEventListener('reset', () => queueMicrotask(render));
+    formatTimes();
+    render();
+  </script>
+</body>
+</html>

@@ -1,30 +1,112 @@
-    </tbody></table></div>
+        </tbody>
+      </table>
+    </div>
   </main>
-  <footer>Records are saved locally in SQLite. Run <code>cargo run -- refresh</code> to fetch current listings. Source: ClinicalTrials.gov. Confirm compensation, eligibility, and participation details on each study page.</footer>
+  <footer>Run <code>cargo run -- refresh</code> to check sources or <code>cargo run -- build</code> to rebuild from local SQLite data.</footer>
   <script>
-    const rows = [...document.querySelectorAll('#list tr')];
     const list = document.querySelector('#list');
+    const rows = [...list.rows];
+    const filters = document.querySelector('#filters');
     const search = document.querySelector('#search');
+    const source = document.querySelector('#source');
     const format = document.querySelector('#format');
+    const listingStatus = document.querySelector('#status');
+    const reward = document.querySelector('#reward');
+    const duration = document.querySelector('#duration');
     const sort = document.querySelector('#sort');
-    for (const cell of document.querySelectorAll('.checked')) {
-      cell.textContent = new Date(Number(cell.dataset.time) * 1000).toLocaleString();
+    const table = document.querySelector('#opportunities');
+    const empty = document.querySelector('#empty');
+    const count = document.querySelector('#count');
+    const sortKeys = { reward: ['reward', true], duration: ['duration', false],
+                       newest: ['first', true], changed: ['changed', true] };
+
+    function formatTimes() {
+      const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+      for (const time of document.querySelectorAll('time[data-epoch]')) {
+        const date = new Date(Number(time.dataset.epoch) * 1000);
+        if (!Number.isNaN(date.getTime())) {
+          time.dateTime = date.toISOString();
+          time.textContent = dateFormat.format(date);
+        }
+      }
     }
+
+    const labels = new Map(rows.map(row => [row.dataset.source, row.dataset.sourceLabel]));
+    for (const [value, label] of [...labels].sort((a, b) => a[1].localeCompare(b[1]))) {
+      source.add(new Option(label, value));
+    }
+    for (const value of [...new Set(rows.map(row => row.dataset.format))].sort()) {
+      format.add(new Option(value));
+    }
+
+    const groups = new Map();
+    const activeGroups = new Set();
+    for (const row of rows) {
+      row.searchText = [row.dataset.title, row.dataset.source, row.dataset.sourceLabel,
+                        row.querySelector('.eligibility-text').textContent,
+                        row.dataset.registry, row.dataset.sourceId]
+        .join(' ').toLowerCase();
+      const group = row.dataset.group;
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group).push(row);
+      if (row.dataset.active === 'true') activeGroups.add(group);
+    }
+
+    function matchesStatus(row) {
+      const active = row.dataset.active === 'true';
+      if (listingStatus.value === 'all') return true;
+      if (listingStatus.value === 'inactive') return !active;
+      if (listingStatus.value === 'active') return active;
+      return active && row.dataset.change === listingStatus.value;
+    }
+
+    function compareNumber(a, b, key, descending) {
+      const first = a.dataset[key];
+      const second = b.dataset[key];
+      if (first === second) return 0;
+      if (first === '') return 1;
+      if (second === '') return -1;
+      return descending ? Number(second) - Number(first) : Number(first) - Number(second);
+    }
+
+    function rankRows(a, b) {
+      const key = sortKeys[sort.value];
+      return (key ? compareNumber(a, b, ...key) : 0) || a.dataset.title.localeCompare(b.dataset.title);
+    }
+
     function render() {
-      const query = search.value.trim().toLowerCase();
-      const matches = rows.filter(row =>
-        (format.value === 'all' || row.dataset.format === format.value) &&
-        row.textContent.toLowerCase().includes(query)
-      );
-      matches.sort((a, b) => {
-        if (sort.value === 'duration') return Number(a.dataset.duration) - Number(b.dataset.duration);
-        if (sort.value === 'title') return a.dataset.title.localeCompare(b.dataset.title);
-        return Number(b.dataset.reward) - Number(a.dataset.reward);
-      });
-      list.replaceChildren(...matches);
-      document.querySelector('#count').textContent = `${matches.length} of ${rows.length} opportunities shown`;
+      const terms = search.value.trim().toLowerCase().split(/\s+/u).filter(Boolean);
+      const minimumReward = reward.valueAsNumber;
+      const maximumDuration = duration.valueAsNumber;
+      const shown = [];
+      for (const entries of groups.values()) {
+        // Groups are ordered by availability and the completeness of each listing.
+        const representative = entries.find(row =>
+          matchesStatus(row) &&
+          (source.value === '' || row.dataset.source === source.value) &&
+          (format.value === '' || row.dataset.format === format.value) &&
+          (Number.isNaN(minimumReward) || (row.dataset.reward !== '' && Number(row.dataset.reward) >= minimumReward)) &&
+          (Number.isNaN(maximumDuration) || (row.dataset.duration !== '' && Number(row.dataset.duration) <= maximumDuration)) &&
+          terms.every(term => row.searchText.includes(term))
+        );
+        if (representative) {
+          representative.hidden = false;
+          shown.push(representative);
+        }
+      }
+      list.replaceChildren(...shown.sort(rankRows));
+      const allActive = listingStatus.value === 'active';
+      const total = allActive ? activeGroups.size : groups.size;
+      count.textContent = shown.length + ' of ' + total + (allActive ? ' active' : '') + ' opportunities shown';
+      empty.textContent = groups.size ? 'No opportunities match these filters.' : 'No opportunities saved. Refresh a source or run the demo.';
+      empty.hidden = shown.length !== 0;
+      table.hidden = shown.length === 0;
     }
-    for (const control of [search, format, sort]) control.addEventListener('input', render);
+
+    filters.addEventListener('submit', event => event.preventDefault());
+    filters.addEventListener('input', render);
+    filters.addEventListener('reset', () => queueMicrotask(render));
+    formatTimes();
     render();
   </script>
 </body>
